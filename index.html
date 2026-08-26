@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="site-title">Kutlubay Otel</title>
+    <!-- Animate.css Entegrasyonu (Görsel ve Alan Animasyonları İçin) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root {
+            --main-color: #1a252f;
+            --accent-color: #d4af37;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Fully Responsive Container */
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Responsive Header */
+        header {
+            background-color: var(--main-color);
+            color: #fff;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .contact-btn {
+            background-color: var(--accent-color);
+            color: #fff;
+            padding: 0.6rem 1.2rem;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .contact-btn:hover {
+            background-color: #b89528;
+            transform: translateY(-2px);
+        }
+
+        /* Hero / Tanıtım Bölümü */
+        .hero {
+            position: relative;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+            transition: all 0.8s ease-in-out;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.55);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 900px;
+            padding: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+        }
+
+        /* Odalar ve Hizmetler Grid Yapısı */
+        .section-title {
+            text-align: center;
+            margin: 3rem 0 1.5rem 0;
+            font-size: 2.2rem;
+            color: var(--main-color);
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-body h3 {
+            margin-bottom: 0.5rem;
+            color: var(--main-color);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--main-color);
+            color: #fff;
+            text-align: center;
+            padding: 2rem;
+            margin-top: auto;
+        }
+
+        /* Dynamic Admin Modal Panel */
+        #admin-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 99999;
+            overflow-y: auto;
+            color: #fff;
+            padding: 1rem;
+        }
+
+        .admin-content {
+            max-width: 700px;
+            margin: 2rem auto;
+            background: #2c3e50;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        .admin-content h2 {
+            color: var(--accent-color);
+            border-bottom: 1px solid #444;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.6rem;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            background: #fff;
+            color: #333;
+        }
+
+        .btn-save {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .btn-close {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            float: right;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* Mobil Ekran Uyumları */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero {
+                min-height: 60vh;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="animate__animated animate__fadeInDown">
+        <div class="container header-content">
+            <div class="logo" id="ui-logo-text">Kutlubay Otel</div>
+            <a href="tel:03220000000" id="ui-phone-btn" class="contact-btn">Arayın: 0322 000 00 00</a>
+        </div>
+    </header>
+
+    <!-- Tanıtım / Hero Bölümü -->
+    <section class="hero">
+        <img id="ui-hero-bg" class="hero-img animate__animated animate__zoomIn" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" alt="Tanıtım Görseli">
+        <div class="hero-overlay"></div>
+        <div class="hero-content animate__animated animate__fadeInUp">
+            <h1 id="ui-hero-title">Seyhan'ın Kalbinde Konfor</h1>
+            <p id="ui-hero-desc">Unutulmaz bir konaklama deneyimi için sizleri bekliyoruz.</p>
+        </div>
+    </section>
+
+    <!-- Odalar Bölümü -->
+    <main class="container">
+        <h2 class="section-title animate__animated animate__fadeIn">Odalarımız</h2>
+        <div class="grid-layout">
+            <div class="card animate__animated animate__fadeInUp">
+                <img id="ui-room1-img" class="card-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" alt="Standart Oda">
+                <div class="card-body">
+                    <h3 id="ui-room1-title">Standart Oda</h3>
+                    <p id="ui-room1-desc">Modern tasarıma sahip, kullanışlı ve konforlu standart odalarımızda keyifli bir konaklama sizi bekliyor.</p>
+                </div>
+            </div>
+
+            <div class="card animate__animated animate__fadeInUp">
+                <img id="ui-room2-img" class="card-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" alt="Suit Oda">
+                <div class="card-body">
+                    <h3 id="ui-room2-title">Suit Oda</h3>
+                    <p id="ui-room2-desc">Konfor, şıklık ve ferahlığın buluştuğu suit odalarımızda ayrıcalıklı bir konaklama deneyimi.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p id="ui-footer-text">&copy; 2026 Kutlubay Otel. Tüm Hakları Saklıdır.</p>
+        </div>
+    </footer>
+
+    <!-- Gizli Admin Paneli MODAL (#adminkutlu) -->
+    <div id="admin-panel">
+        <div class="admin-content animate__animated animate__bounceIn">
+            <button class="btn-close" onclick="closeAdmin()">X</button>
+            <h2>Kutlubay Admin Paneli (#adminkutlu)</h2>
+            
+            <div class="form-group">
+                <label>Otel Adı / Logo Text:</label>
+                <input type="text" id="input-logo">
+            </div>
+
+            <div class="form-group">
+                <label>İletişim Numarası:</label>
+                <input type="text" id="input-phone">
+            </div>
+
+            <div class="form-group">
+                <label>Tanıtım Başlığı:</label>
+                <input type="text" id="input-hero-title">
+            </div>
+
+            <div class="form-group">
+                <label>Tanıtım Açıklaması:</label>
+                <textarea id="input-hero-desc" rows="2"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Tanıtım Görseli Değiştir (Base64):</label>
+                <input type="file" accept="image/*" onchange="encodeImageFileAsURL(this, 'input-hero-base64')">
+                <input type="hidden" id="input-hero-base64">
+            </div>
+
+            <hr style="margin: 1rem 0; border-color: #444;">
+
+            <div class="form-group">
+                <label>Standart Oda Görseli Değiştir:</label>
+                <input type="file" accept="image/*" onchange="encodeImageFileAsURL(this, 'input-room1-base64')">
+                <input type="hidden" id="input-room1-base64">
+            </div>
+
+            <button class="btn-save" onclick="saveData()">Tüm Sitede Canlı Güncelle</button>
+        </div>
+    </div>
+
+    <!-- Firebase SDK Entegrasyonu (v8 CDN Compatible) -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <script>
+        // Verilen Firebase Konfigürasyonu
+        const firebaseConfig = {
+            apiKey: "AIzaSyBLmCeVsttYaF2wc-gmlzfKDUzmgJMTnJA",
+            authDomain: "kutlubayotel-f75af.firebaseapp.com",
+            projectId: "kutlubayotel-f75af",
+            storageBucket: "kutlubayotel-f75af.firebasestorage.app",
+            messagingSenderId: "161862215299",
+            appId: "1:161862215299:web:30cf2459f9c1e574109db6",
+            databaseURL: "https://kutlubayotel-f75af-default-rtdb.firebaseio.com" // Otomatik RTDB URL Yapısı
+        };
+        
+        // Firebase Başlat
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+
+        // CANLI VERİ DİNLEME (Realtime Data Tracking)
+        db.ref('siteData').on('value', (snapshot) => {
+            const data = snapshot.val();
+            if (data) {
+                updateElement('ui-logo-text', data.logo, 'input-logo');
+                updateElement('ui-hero-title', data.heroTitle, 'input-hero-title');
+                updateElement('ui-hero-desc', data.heroDesc, 'input-hero-desc');
+                
+                if(data.phone) {
+                    document.getElementById('ui-phone-btn').innerText = "Arayın: " + data.phone;
+                    document.getElementById('ui-phone-btn').href = "tel:" + data.phone;
+                    document.getElementById('input-phone').value = data.phone;
+                }
+
+                if(data.heroImage) {
+                    document.getElementById('ui-hero-bg').src = data.heroImage;
+                }
+
+                if(data.room1Image) {
+                    document.getElementById('ui-room1-img').src = data.room1Image;
+                }
+            }
+        });
+
+        function updateElement(elementId, val, inputId) {
+            if(val) {
+                document.getElementById(elementId).innerText = val;
+                if(inputId) document.getElementById(inputId).value = val;
+            }
+        }
+
+        // HASH KONTROLÜ (#adminkutlu)
+        function checkHash() {
+            if (window.location.hash === '#adminkutlu') {
+                document.getElementById('admin-panel').style.display = 'block';
+            } else {
+                document.getElementById('admin-panel').style.display = 'none';
+            }
+        }
+
+        window.addEventListener('hashchange', checkHash);
+        window.addEventListener('load', checkHash);
+
+        function closeAdmin() {
+            window.location.hash = '';
+        }
+
+        // BASE64 DÖNÜŞTÜRÜCÜ
+        function encodeImageFileAsURL(element, targetHiddenId) {
+            let file = element.files[0];
+            let reader = new FileReader();
+            reader.onloadend = function() {
+                document.getElementById(targetHiddenId).value = reader.result;
+            }
+            if(file) reader.readAsDataURL(file);
+        }
+
+        // CANLI VERİ KAYDI
+        function saveData() {
+            const logo = document.getElementById('input-logo').value;
+            const phone = document.getElementById('input-phone').value;
+            const heroTitle = document.getElementById('input-hero-title').value;
+            const heroDesc = document.getElementById('input-hero-desc').value;
+            const heroImageBase64 = document.getElementById('input-hero-base64').value;
+            const room1ImageBase64 = document.getElementById('input-room1-base64').value;
+
+            const updatePayload = {
+                logo: logo,
+                phone: phone,
+                heroTitle: heroTitle,
+                heroDesc: heroDesc
+            };
+
+            if(heroImageBase64) updatePayload.heroImage = heroImageBase64;
+            if(room1ImageBase64) updatePayload.room1Image = room1ImageBase64;
+
+            db.ref('siteData').update(updatePayload, (error) => {
+                if (error) {
+                    alert("Hata: " + error.message);
+                } else {
+                    alert("Başarılı! Tüm değişiklikler canlıya aktarıldı.");
+                    closeAdmin();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
